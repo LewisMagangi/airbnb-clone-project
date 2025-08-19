@@ -110,7 +110,7 @@ A well-designed booking system minimizes user frustration and builds trust in th
 
 ---
 
-### Team Roles 👥
+### Team Roles / Project Roles and Responsibilities 👥
 
 | Role | Key Responsibilities | Contribution to Project Success |
 |------|---------------------|--------------------------------|
