@@ -1,0 +1,83 @@
+Project airbnb_clone {
+  database_type: "PostgreSQL"
+  Note: "Database schema for Airbnb Clone Project"
+}
+
+/////////////////////////////////////////////////
+// USERS
+/////////////////////////////////////////////////
+Table users {
+  id integer [pk, increment] // Primary Key
+  name varchar
+  email varchar [unique]
+  password varchar // hashed password
+  profile_picture varchar
+
+  Note: "Users can host properties, make bookings, and write reviews"
+}
+
+/////////////////////////////////////////////////
+// PROPERTIES
+/////////////////////////////////////////////////
+Table properties {
+  id integer [pk, increment] // Primary Key
+  title varchar
+  description text
+  address varchar
+  price_per_night decimal
+
+  user_id integer [ref: > users.id] // Host user
+
+  Note: "Each property belongs to one user (host) and can have multiple bookings and reviews"
+}
+
+/////////////////////////////////////////////////
+// BOOKINGS
+/////////////////////////////////////////////////
+Table bookings {
+  id integer [pk, increment] // Primary Key
+  user_id integer [ref: > users.id] // Guest user
+  property_id integer [ref: > properties.id]
+  check_in date
+  check_out date
+  total_price decimal
+
+  Note: "A booking belongs to one user (guest), one property, and is linked to one payment"
+}
+
+/////////////////////////////////////////////////
+// REVIEWS
+/////////////////////////////////////////////////
+Table reviews {
+  id integer [pk, increment] // Primary Key
+  user_id integer [ref: > users.id] // Reviewer
+  property_id integer [ref: > properties.id]
+  rating integer // 1–5
+  comment text
+
+  Note: "Reviews are written by users about properties"
+}
+
+/////////////////////////////////////////////////
+// PAYMENTS
+/////////////////////////////////////////////////
+Table payments {
+  id integer [pk, increment] // Primary Key
+  booking_id integer [ref: > bookings.id]
+  amount decimal
+  payment_method varchar
+  payment_status varchar
+
+  Note: "Each payment is tied directly to a booking"
+}
+
+/////////////////////////////////////////////////
+// RELATIONSHIP SUMMARY
+/////////////////////////////////////////////////
+// - A User can host multiple Properties
+// - A User can make multiple Bookings
+// - A User can write multiple Reviews
+// - A Property can have multiple Bookings and Reviews
+// - A Booking belongs to one User (guest), one Property, and has one Payment
+// - A Review belongs to one User and one Property
+// - A Payment belongs to one Booking
